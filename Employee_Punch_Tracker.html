@@ -1,0 +1,571 @@
+<style>body{margin:0}img{display:block;max-width:100%}</style><style>:root{--code-bg:#1e1e2e;--code-fg:#cdd6f4;--code-border:#313244}@media(prefers-color-scheme:light){:root{--code-bg:#eff1f5;--code-fg:#4c4f69;--code-border:#ccd0da}}pre{background:var(--code-bg);color:var(--code-fg);border:1px solid var(--code-border);border-radius:6px;padding:12px 16px;overflow-x:auto;font-size:13px;line-height:1.6;tab-size:4}pre code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;white-space:pre}code:not(pre code){background:rgba(128,128,128,0.15);padding:0.15em 0.4em;border-radius:4px;font-size:0.9em;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}</style><script>(function(){function S(){var d={};Object.defineProperties(this,{getItem:{value:function(k){return d.hasOwnProperty(k)?d[k]:null}},setItem:{value:function(k,v){var o=d[k]||null;d[k]=String(v);this.length=Object.keys(d).length}},removeItem:{value:function(k){delete d[k];this.length=Object.keys(d).length}},clear:{value:function(){d={};this.length=0}},key:{value:function(i){return Object.keys(d)[i]||null}},length:{value:0,writable:true}})}try{window.localStorage}catch(e){Object.defineProperty(window,'localStorage',{value:new S(),configurable:true})}try{window.sessionStorage}catch(e){Object.defineProperty(window,'sessionStorage',{value:new S(),configurable:true})}var hp=history.pushState;history.pushState=function(){try{hp.apply(history,arguments)}catch(e){}};var hr=history.replaceState;history.replaceState=function(){try{hr.apply(history,arguments)}catch(e){}};try{document.cookie}catch(e){Object.defineProperty(document,'cookie',{get:function(){return ''},set:function(){},configurable:true})}})();</script><script>document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();var id=a.getAttribute('href').slice(1);if(!id)return;var el=document.getElementById(id);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});}try{history.replaceState(null,'','#'+id)}catch(e){}});</script><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Punch Tracker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #1a1a2e;
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .clock {
+            text-align: center;
+            font-size: 36px;
+            font-weight: bold;
+            color: #0f3460;
+            margin-bottom: 25px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            outline: none;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: #0f3460;
+            box-shadow: 0 0 0 3px rgba(15, 52, 96, 0.1);
+        }
+
+        .location-info {
+            background: #f0f7ff;
+            border: 1px solid #c8e0ff;
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            color: #333;
+        }
+
+        .location-info .status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .location-info .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #ccc;
+            animation: pulse 1.5s infinite;
+        }
+
+        .location-info .dot.active {
+            background: #28a745;
+        }
+
+        .location-info .dot.error {
+            background: #dc3545;
+            animation: none;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .location-details {
+            margin-top: 8px;
+            font-size: 12px;
+            color: #555;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-checkin {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+        }
+
+        .btn-checkout {
+            background: linear-gradient(135deg, #dc3545, #e74c3c);
+            color: white;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 16px 24px;
+            border-radius: 10px;
+            color: white;
+            font-weight: 500;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            transform: translateX(120%);
+            transition: transform 0.4s ease;
+            z-index: 1000;
+            max-width: 350px;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            background: linear-gradient(135deg, #28a745, #20c997);
+        }
+
+        .notification.error {
+            background: linear-gradient(135deg, #dc3545, #e74c3c);
+        }
+
+        .history-section {
+            margin-top: 30px;
+            border-top: 2px solid #eee;
+            padding-top: 20px;
+        }
+
+        .history-section h3 {
+            color: #333;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+
+        .history-list {
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 12px;
+            border-radius: 8px;
+            margin-bottom: 6px;
+            font-size: 13px;
+        }
+
+        .history-item.checkin {
+            background: #e8f5e9;
+            border-left: 3px solid #28a745;
+        }
+
+        .history-item.checkout {
+            background: #fce4ec;
+            border-left: 3px solid #dc3545;
+        }
+
+        .history-item .type {
+            font-weight: 600;
+        }
+
+        .history-item .time {
+            color: #666;
+        }
+
+        .setup-banner {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            font-size: 12px;
+            color: #856404;
+        }
+
+        .setup-banner a {
+            color: #0f3460;
+            font-weight: 600;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.8s ease infinite;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⏱️ Employee Punch Tracker</h1>
+            <p>Check-in & Check-out System</p>
+        </div>
+
+        <div class="clock" id="clock">--:--:--</div>
+
+        <div class="setup-banner" id="setupBanner">
+            ⚠️ <strong>Setup Required:</strong> Replace <code>GOOGLE_SCRIPT_URL</code> in the code with your Google Apps Script Web App URL. 
+            <a href="#" onclick="document.getElementById('setupInstructions').style.display='block'; this.parentElement.style.display='none';">Show Instructions</a>
+        </div>
+
+        <div id="setupInstructions" style="display:none; background:#f8f9fa; border-radius:10px; padding:15px; margin-bottom:20px; font-size:12px; line-height:1.6;">
+            <strong>Google Sheets Setup:</strong><br>
+            1. Create a new Google Sheet<br>
+            2. Go to Extensions → Apps Script<br>
+            3. Paste the Apps Script code (see below the page)<br>
+            4. Deploy → New Deployment → Web App<br>
+            5. Set "Execute as: Me" and "Who has access: Anyone"<br>
+            6. Copy the URL and paste it in the GOOGLE_SCRIPT_URL variable<br>
+            <button onclick="this.parentElement.style.display='none'" style="margin-top:8px; padding:5px 10px; border-radius:5px; border:1px solid #ccc; cursor:pointer;">Close</button>
+        </div>
+
+        <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" placeholder="Enter your full name" autocomplete="name">
+        </div>
+
+        <div class="form-group">
+            <label for="employeeId">Employee ID</label>
+            <input type="text" id="employeeId" placeholder="Enter your employee ID">
+        </div>
+
+        <div class="form-group">
+            <label for="teamLead">Team Lead</label>
+            <input type="text" id="teamLead" placeholder="Enter your team lead name">
+        </div>
+
+        <div class="location-info">
+            <div class="status">
+                <div class="dot" id="locationDot"></div>
+                <span id="locationStatus">Fetching location...</span>
+            </div>
+            <div class="location-details" id="locationDetails"></div>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn btn-checkin" id="btnCheckin" onclick="submitPunch('Check-In')">
+                ✅ Check-In
+            </button>
+            <button class="btn btn-checkout" id="btnCheckout" onclick="submitPunch('Check-Out')">
+                🚪 Check-Out
+            </button>
+        </div>
+
+        <div class="history-section">
+            <h3>📋 Today's Punches</h3>
+            <div class="history-list" id="historyList">
+                <p style="color:#999; font-size:13px; text-align:center; padding:20px;">No punches recorded today</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <script>
+        // ============================================================
+        // ⚠️ REPLACE THIS URL WITH YOUR GOOGLE APPS SCRIPT WEB APP URL
+        // ============================================================
+        const GOOGLE_SCRIPT_URL = 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE';
+
+        // --- Clock ---
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('clock').textContent = now.toLocaleTimeString('en-US', { hour12: true });
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // --- Geolocation ---
+        let currentLocation = { lat: null, lng: null, address: 'Not available' };
+
+        function getLocation() {
+            const dot = document.getElementById('locationDot');
+            const status = document.getElementById('locationStatus');
+            const details = document.getElementById('locationDetails');
+
+            if (!navigator.geolocation) {
+                dot.className = 'dot error';
+                status.textContent = 'Geolocation not supported';
+                return;
+            }
+
+            navigator.geolocation.getCurrentPosition(
+                async (position) => {
+                    currentLocation.lat = position.coords.latitude;
+                    currentLocation.lng = position.coords.longitude;
+                    
+                    dot.className = 'dot active';
+                    status.textContent = 'Location acquired ✓';
+                    details.textContent = `Lat: ${currentLocation.lat.toFixed(6)}, Lng: ${currentLocation.lng.toFixed(6)}`;
+
+                    // Reverse geocoding (optional - uses free API)
+                    try {
+                        const resp = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${currentLocation.lat}&lon=${currentLocation.lng}`);
+                        const data = await resp.json();
+                        if (data.display_name) {
+                            currentLocation.address = data.display_name;
+                            details.textContent = data.display_name.substring(0, 80) + '...';
+                        }
+                    } catch (e) {
+                        details.textContent = `Lat: ${currentLocation.lat.toFixed(6)}, Lng: ${currentLocation.lng.toFixed(6)}`;
+                    }
+                },
+                (error) => {
+                    dot.className = 'dot error';
+                    switch(error.code) {
+                        case error.PERMISSION_DENIED:
+                            status.textContent = 'Location permission denied';
+                            break;
+                        case error.POSITION_UNAVAILABLE:
+                            status.textContent = 'Location unavailable';
+                            break;
+                        case error.TIMEOUT:
+                            status.textContent = 'Location request timeout';
+                            break;
+                        default:
+                            status.textContent = 'Unknown location error';
+                    }
+                },
+                { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+            );
+        }
+        getLocation();
+        // Refresh location every 5 minutes
+        setInterval(getLocation, 300000);
+
+        // --- Notification ---
+        function showNotification(message, type) {
+            const notif = document.getElementById('notification');
+            notif.textContent = message;
+            notif.className = `notification ${type} show`;
+            setTimeout(() => { notif.className = `notification ${type}`; }, 4000);
+        }
+
+        // --- Local History ---
+        function addToHistory(type, time) {
+            const list = document.getElementById('historyList');
+            if (list.querySelector('p')) list.innerHTML = '';
+
+            const item = document.createElement('div');
+            item.className = `history-item ${type === 'Check-In' ? 'checkin' : 'checkout'}`;
+            item.innerHTML = `
+                <span class="type">${type === 'Check-In' ? '✅' : '🚪'} ${type}</span>
+                <span class="time">${time}</span>
+            `;
+            list.insertBefore(item, list.firstChild);
+        }
+
+        // Load today's history from localStorage
+        function loadHistory() {
+            const today = new Date().toDateString();
+            const history = JSON.parse(localStorage.getItem('punchHistory') || '[]');
+            const todayHistory = history.filter(h => new Date(h.timestamp).toDateString() === today);
+            todayHistory.forEach(h => addToHistory(h.type, h.time));
+        }
+        loadHistory();
+
+        function saveToHistory(type) {
+            const now = new Date();
+            const time = now.toLocaleTimeString('en-US', { hour12: true });
+            const history = JSON.parse(localStorage.getItem('punchHistory') || '[]');
+            history.push({ type, time, timestamp: now.toISOString() });
+            localStorage.setItem('punchHistory', JSON.stringify(history));
+            addToHistory(type, time);
+        }
+
+        // --- Submit Punch ---
+        async function submitPunch(type) {
+            const fullName = document.getElementById('fullName').value.trim();
+            const employeeId = document.getElementById('employeeId').value.trim();
+            const teamLead = document.getElementById('teamLead').value.trim();
+
+            // Validation
+            if (!fullName || !employeeId || !teamLead) {
+                showNotification('Please fill in all fields!', 'error');
+                return;
+            }
+
+            const btnCheckin = document.getElementById('btnCheckin');
+            const btnCheckout = document.getElementById('btnCheckout');
+            btnCheckin.disabled = true;
+            btnCheckout.disabled = true;
+
+            const activeBtn = type === 'Check-In' ? btnCheckin : btnCheckout;
+            const originalText = activeBtn.innerHTML;
+            activeBtn.innerHTML = `<span class="spinner"></span> Submitting...`;
+
+            const now = new Date();
+            const punchData = {
+                fullName: fullName,
+                employeeId: employeeId,
+                teamLead: teamLead,
+                punchType: type,
+                date: now.toLocaleDateString('en-US'),
+                time: now.toLocaleTimeString('en-US', { hour12: true }),
+                timestamp: now.toISOString(),
+                latitude: currentLocation.lat || 'N/A',
+                longitude: currentLocation.lng || 'N/A',
+                address: currentLocation.address || 'N/A'
+            };
+
+            try {
+                if (GOOGLE_SCRIPT_URL === 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE') {
+                    // Demo mode - just save locally
+                    saveToHistory(type);
+                    showNotification(`${type} recorded locally (Google Sheet not connected)`, 'success');
+                } else {
+                    const response = await fetch(GOOGLE_SCRIPT_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(punchData)
+                    });
+                    saveToHistory(type);
+                    showNotification(`${type} recorded successfully! ✓`, 'success');
+                }
+
+                // Save form data for convenience
+                localStorage.setItem('savedEmployee', JSON.stringify({ fullName, employeeId, teamLead }));
+
+            } catch (error) {
+                showNotification(`Error: ${error.message}. Saved locally.`, 'error');
+                saveToHistory(type);
+            }
+
+            btnCheckin.disabled = false;
+            btnCheckout.disabled = false;
+            activeBtn.innerHTML = originalText;
+        }
+
+        // --- Load saved employee data ---
+        const saved = JSON.parse(localStorage.getItem('savedEmployee') || 'null');
+        if (saved) {
+            document.getElementById('fullName').value = saved.fullName || '';
+            document.getElementById('employeeId').value = saved.employeeId || '';
+            document.getElementById('teamLead').value = saved.teamLead || '';
+        }
+    </script>
+
+    <!-- 
+    ================================================================
+    GOOGLE APPS SCRIPT CODE (paste this in your Google Apps Script):
+    ================================================================
+
+    function doPost(e) {
+      var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+      var data = JSON.parse(e.postData.contents);
+      
+      // Add headers if sheet is empty
+      if (sheet.getLastRow() === 0) {
+        sheet.appendRow([
+          'Full Name', 'Employee ID', 'Team Lead', 
+          'Punch Type', 'Date', 'Time', 'Timestamp',
+          'Latitude', 'Longitude', 'Address'
+        ]);
+      }
+      
+      sheet.appendRow([
+        data.fullName,
+        data.employeeId,
+        data.teamLead,
+        data.punchType,
+        data.date,
+        data.time,
+        data.timestamp,
+        data.latitude,
+        data.longitude,
+        data.address
+      ]);
+      
+      return ContentService.createTextOutput(
+        JSON.stringify({ status: 'success' })
+      ).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    function doGet(e) {
+      return ContentService.createTextOutput(
+        'Punch Tracker API is running'
+      ).setMimeType(ContentService.MimeType.TEXT);
+    }
+    -->
+</body>
+</html>
